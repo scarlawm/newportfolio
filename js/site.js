@@ -2,22 +2,21 @@
   'use strict';
   const $ = s => document.querySelector(s);
 
-  // Opening: scrolling cuts between the full-screen photographs, then dims to the introduction.
+  // Opening: the cover film plays full screen, then dims to the introduction on scroll.
   const open = $('.open'), stage = $('.stage'), pitch = $('.pitch');
-  const plates = [...document.querySelectorAll('.plate')];
+  const cover = $('#cover'), hold = $('#hold');
   const reach = $('.reach');
   const still = matchMedia('(prefers-reduced-motion:reduce)');
   const ramp = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
 
   function paint() {
     const p = ramp(scrollY, 0, open.offsetHeight - innerHeight);
-    const shown = p < .2 ? 0 : p < .42 ? 1 : 2;
-    plates.forEach((el, i) => el.classList.toggle('on', i <= shown));
-    const intro = ramp(p, .62, .78);
-    stage.style.setProperty('--dim', intro * .78);
-    stage.style.setProperty('--name', 1 - ramp(p, .54, .66));
+    const intro = ramp(p, .35, .65);
+    stage.style.setProperty('--dim', intro * .84);
+    stage.style.setProperty('--name', 1 - ramp(p, .2, .42));
     stage.style.setProperty('--pitch', intro);
     pitch.classList.toggle('on', intro > .05);
+    hold.style.visibility = p < .42 ? '' : 'hidden';
     if (!still.matches) {
       const r = reach.getBoundingClientRect();
       if (r.bottom > 0 && r.top < innerHeight) reach.style.setProperty('--drift', (innerHeight - r.top) * .16 - 90);
@@ -32,6 +31,21 @@
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
   paint();
+
+  // The film stays still for people who prefer reduced motion, until they press play,
+  // and stops while it is off screen.
+  let wanted = !still.matches, visible = true;
+  const label = () => { hold.textContent = cover.paused ? 'Play film' : 'Pause film'; };
+  const sync = () => {
+    if (wanted && visible) cover.play().catch(label);
+    else cover.pause();
+  };
+  cover.addEventListener('play', label);
+  cover.addEventListener('pause', label);
+  hold.addEventListener('click', () => { wanted = cover.paused; sync(); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(open);
+  hold.hidden = false;
+  label();
 
   // Viewer: each pile has its own address (#work/street), so Back closes it and links can be shared.
   const viewer = $('#viewer'), reel = $('#reel');

@@ -10,14 +10,14 @@
   <meta property="og:site_name" content="shutterbug.hai">
   <meta property="og:title" content="Himanshu Singh | shutterbug.hai">
   <meta property="og:description" content="Himanshu Singh (shutterbug.hai) is a photographer from Varanasi shooting events, products, fashion and street.">
-  <meta property="og:url" content="https://himanshu-shutterbug.vercel.app/">
-  <meta property="og:image" content="https://himanshu-shutterbug.vercel.app/media/og-image.jpg">
+  <meta property="og:url" content="https://shutterbug-hai.vercel.app/">
+  <meta property="og:image" content="https://shutterbug-hai.vercel.app/media/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Himanshu Singh | shutterbug.hai">
   <meta name="twitter:description" content="Himanshu Singh (shutterbug.hai) is a photographer from Varanasi shooting events, products, fashion and street.">
-  <meta name="twitter:image" content="https://himanshu-shutterbug.vercel.app/media/og-image.jpg">
+  <meta name="twitter:image" content="https://shutterbug-hai.vercel.app/media/og-cover.jpg">
   <link rel="preload" href="fonts/modak-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
 </head>
@@ -31,11 +31,13 @@
   <main>
     <section class="open" id="top">
       <div class="stage">
-        <picture class="plate on"><source media="(max-aspect-ratio:1/1)" srcset="media/hero/performer-tall.webp"><img src="media/hero/performer-wide.webp" alt="" fetchpriority="high"></picture>
-        <picture class="plate"><source media="(max-aspect-ratio:1/1)" srcset="media/hero/cyclist-tall.webp"><img src="media/hero/cyclist-wide.webp" alt="" decoding="async"></picture>
-        <picture class="plate"><source media="(max-aspect-ratio:1/1)" srcset="media/hero/arena-tall.webp"><img src="media/hero/arena-wide.webp" alt="" decoding="async"></picture>
+        <video class="cover" id="cover" muted loop playsinline preload="auto" poster="media/cover-wide.webp" aria-label="Fashion film of a woman in a purple hoodie in a car park, with pink graphics">
+          <source media="(max-aspect-ratio:1/1)" src="media/cover-tall.mp4" type="video/mp4">
+          <source src="media/cover-wide.mp4" type="video/mp4">
+        </video>
         <div class="shade"></div>
         <h1 class="name"><span>Himanshu</span> <span>Singh</span></h1>
+        <button class="button hold" id="hold" type="button" hidden>Pause film</button>
         <div class="pitch">
           <h2>Real people. Strange little moments.</h2>
           <p>Photographer from Varanasi, shooting events, products, fashion and the street.</p>
@@ -61,6 +63,7 @@
         <li><a class="pile" href="#work/street" data-title="Kashi has no pause button.">
           <span class="stack" style="--r:1.5deg">
             <img src="media/thumbs/do2-pexels-himanshu-singh-148036179-35506194.webp" data-full="media/do2-pexels-himanshu-singh-148036179-35506194.webp" data-w="1600" data-h="1280" alt="Fire and flying sparks at night with figures behind" loading="lazy" decoding="async">
+            <img src="media/thumbs/do2-pexels-himanshu-singh-148036179-31097969.webp" data-full="media/do2-pexels-himanshu-singh-148036179-31097969.webp" data-w="1333" data-h="2000" alt="Performer in face paint, long matted hair and strings of beads" loading="lazy" decoding="async">
             <img src="media/thumbs/do2-pexels-himanshu-singh-148036179-32662885.webp" data-full="media/do2-pexels-himanshu-singh-148036179-32662885.webp" data-w="1600" data-h="1067" alt="Cyclist in sharp focus against a blurred street, black and white" loading="lazy" decoding="async">
             <img src="media/thumbs/do2-pexels-himanshu-singh-148036179-35490116.webp" data-full="media/do2-pexels-himanshu-singh-148036179-35490116.webp" data-w="1067" data-h="1600" alt="Old carved doorway with bright blue pillars" loading="lazy" decoding="async">
             <img src="media/thumbs/do2-pexels-himanshu-singh-148036179-31126452.webp" data-full="media/do2-pexels-himanshu-singh-148036179-31126452.webp" data-w="1067" data-h="1600" alt="Performer covered in ash and beads, shouting, in deep blue tones" loading="lazy" decoding="async">
